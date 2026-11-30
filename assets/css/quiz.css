@@ -3,3 +3,48 @@
 .findfault-intro{padding:54px 0 20px}.section-kicker{font-size:.72rem;letter-spacing:.15em;color:var(--green);font-weight:900}.findfault-intro h2,.knowledge-heading h2{font:800 clamp(1.7rem,4vw,2.5rem)/1.35 "Noto Serif TC";margin:8px 0}.findfault-intro h2 span{color:var(--green)}.findfault-intro p,.knowledge-heading p{color:var(--muted);margin:0;max-width:720px}.scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px 0 48px}.scene-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px #192b280a}.scene-image-wrap{background:#e7e6dc;overflow:hidden}.scene-image-wrap img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}.scene-body{padding:22px}.scene-number{font-size:.7rem;letter-spacing:.14em;font-weight:900;color:#87958e}.scene-body h3{font:800 1.2rem/1.45 "Noto Serif TC";margin:7px 0}.scene-body>p{font-size:.88rem;color:var(--muted);margin:0 0 17px}.reveal-button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:12px;background:var(--green);color:white;padding:13px 16px;min-height:50px;font-weight:800;text-align:left}.reveal-button span{font-size:1.2rem}.reveal-button[aria-expanded=true]{background:#e9eee8;color:var(--green)}.scene-answer{margin-top:16px;padding:16px;background:#f2f5ef;border-radius:13px;border-left:4px solid var(--mint)}.scene-answer ol{padding-left:1.35rem;margin:0;display:grid;gap:12px}.scene-answer li{padding-left:3px;font-size:.88rem}.scene-answer li b{color:var(--green)}.scene-answer .answer-lead{font-weight:900;color:var(--green);margin:0 0 10px}.answer-summary{margin:14px 0 0;padding-top:12px;border-top:1px solid #d8e2d8;color:#38554a;font-size:.88rem;font-weight:700}.scene-answer small{display:block;color:#74837b;margin-top:12px;line-height:1.6}.knowledge-heading{padding:8px 0 0}.knowledge-heading h2{margin-bottom:6px}
 @media(max-width:720px){.scene-grid{grid-template-columns:1fr;gap:15px;padding-top:14px}.scene-image-wrap img{aspect-ratio:16/10}.scene-body{padding:18px}.findfault-intro{padding-top:38px}}
 html.large-text .scene-body>p,html.large-text .scene-answer li,html.large-text .answer-summary{font-size:1rem}
+
+/* 測驗結果摘要 */
+.result-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.result-summary > div {
+  padding: 18px;
+  background: #f1f5f1;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-summary strong {
+  color: #164d45;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.result-summary span {
+  color: #65736c;
+  font-size: 0.9rem;
+}
+
+/* 答題解析 */
+.review-list h3 {
+  margin: 24px 0 14px;
+}
+
+.review-item {
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #f7f8f5;
+  border-radius: 12px;
+}
+
+.review-item p {
+  line-height: 1.7;
+}
