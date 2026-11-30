@@ -1,4 +1,28 @@
-const $=s=>document.querySelector(s);let questions=[],index=0,answers=[];
+const $ = s => document.querySelector(s);
+
+let questionBank = [];
+let questions = [];
+let index = 0;
+let answers = [];
+
+function shuffleQuestions(array) {
+  const shuffled = [...array];
+
+  // Fisher-Yates Shuffle
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+function startQuiz() {
+  questions = shuffleQuestions(questionBank);
+  index = 0;
+  answers = [];
+  render();
+}
 const letters=["A","B","C","D"];
 function render(){const q=questions[index],chosen=answers[index];const done=chosen!==undefined;const correct=done&&chosen===q.answer;
 $("#quizApp").innerHTML=`<div class="quiz-top"><span>第 ${index+1} 題／共 ${questions.length} 題</span><span>${Math.round(index/questions.length*100)}% 已完成</span></div><div class="progress"><span style="width:${(index/questions.length)*100}%"></span></div><span class="category">${q.category}</span><h2 class="question">${q.question}</h2><div class="options">${q.options.map((o,i)=>`<button class="option ${done&&i===q.answer?"correct":""} ${done&&i===chosen&&!correct?"wrong":""} ${done&&i===chosen?"selected":""}" data-option="${i}" ${done?"disabled":""}><span class="letter">${letters[i]}</span><span>${o}</span></button>`).join("")}</div>${done?`<div class="explanation"><strong>${correct?"答對了！":"再記住這個觀念就好！"}</strong><p>${q.explanation}</p></div>`:""}<div class="actions"><button class="secondary" id="prev" ${index===0?"disabled":""}>上一題</button><button class="primary" id="next" ${!done?"disabled":""}>${index===questions.length-1?"查看結果":"下一題"}</button></div>`;
