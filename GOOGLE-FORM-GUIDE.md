@@ -61,3 +61,5 @@
 6. 儲存並部署。Google Forms 的回覆可在 Forms「回覆」分頁查看，也可連結 Google 試算表。
 
 注意：正式發布前請由團隊確認資料蒐集告知與校方／合作單位規範。
+
+目前網站已嵌入回饋表單；若更換表單，請替換 pages/feedback.html 中 iframe 的 src。

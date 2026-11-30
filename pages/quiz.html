@@ -1,7 +1,83 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#192b28"><title>大家來找碴｜透析如虎口</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/quiz.css"><link rel="stylesheet" href="../assets/css/global-nav.css">
-</head><body>
-<header class="global-header"><div class="global-nav"><a class="global-brand" href="../index.html" aria-label="透析如虎口首頁"><img src="../assets/images/tiger-check-logo.png" alt="Always CHECK LOOK CALL 老虎 Logo"><span>透析如虎口<small>ALWAYS CHECK LOOK CALL</small></span></a><nav class="global-links" aria-label="主要功能導覽"><a href="../index.html">首頁</a><a href="care-guide.html">居家照護指南</a><a href="faq.html">FAQ</a><a href="drama.html">AI 情境短劇</a><a href="quiz.html" aria-current="page">大家來找碴</a><a href="../index.html#help">快速求助</a><a href="feedback.html">回饋與提問</a></nav><div class="global-actions"><button class="global-large" id="globalLargeText" type="button" aria-pressed="false">Aa 大字模式</button><button class="global-menu" type="button" aria-label="開啟導覽選單" aria-expanded="false">☰</button></div></div></header>
-<main><section class="hero"><div class="shell"><div class="eyebrow">LEARN BY PLAYING</div><h1>大家來<span>找碴</span></h1><p>照護知識不用死背。從常見情境出發，看看你能不能找到正確觀念。</p><div class="hero-meta"><span>✦ 8 道情境題</span><span>✦ 即時解析</span><span>✦ 不限次數練習</span></div></div></section>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#192b28"><title>大家來找碴｜透析如虎口</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/css/quiz.css"><link rel="stylesheet" href="../assets/css/site-nav.css"></head><body>
+<header class="global-header">
+  <div class="global-nav shell">
+    <a class="global-brand" href="../index.html" aria-label="透析如虎口首頁">
+      <img src="../assets/images/tiger-logo.png" alt="" class="global-logo">
+      <span>透析如虎口<small>Always CHECK LOOK CALL</small></span>
+    </a>
+    <nav class="global-links" id="globalLinks" aria-label="主要功能">
+      <a href="../index.html">首頁</a><a href="care-guide.html">居家照護指南</a><a href="faq.html">FAQ</a><a href="drama.html">情境短劇</a><a href="quiz.html">大家來找碴</a><a href="feedback.html">回饋與提問</a>
+    </nav>
+    <div class="global-actions"><button class="global-menu" type="button" aria-expanded="false" aria-controls="globalLinks">☰</button><button class="global-large" id="largeText" type="button" aria-pressed="false">Aa 大字模式</button></div>
+  </div>
+</header>
+<main><section class="hero"><div class="shell"><div class="eyebrow">LEARN BY PLAYING</div><h1>大家來<span>找碴</span></h1><p>照護知識不用死背。從常見情境出發，看看你能不能找到正確觀念。</p><div class="hero-meta"><span>✦ 4 組情境找碴</span><span>✦ 延伸知識挑戰</span><span>✦ 即時解析</span><span>✦ 不限次數練習</span></div></div></section>
+
+<section class="shell findfault-intro">
+  <div class="section-kicker">LOOK CLOSELY · FIND THE CLUES</div>
+  <h2>四個生活情境，<span>你能找出問題嗎？</span></h2>
+  <p>先觀察圖片，找找看有哪些地方需要調整。準備好了，再展開解析。這是觀察練習，不是操作能力測驗。</p>
+</section>
+<section class="shell scene-grid" id="sceneChallenges" aria-label="四題大家來找碴情境">
+  <article class="scene-card">
+    <div class="scene-image-wrap"><img src="../assets/images/find-fault/scene-01-home.png" alt="一名男子在家準備腹膜透析換液，口罩位於下巴，一手碰著手機；操作桌上有食物、飲料、紙屑與貓，旁邊的電風扇正吹向桌面。" loading="lazy"></div>
+    <div class="scene-body"><span class="scene-number">SCENE 01</span><h3>這個換液環境，哪裡需要調整？</h3><p>仔細觀察人物、桌面與周遭環境，找出可能增加污染風險的細節。</p>
+    <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-scene-1" data-reveal="answer-scene-1">我找好了，看解析 <span>＋</span></button>
+    <div class="scene-answer" id="answer-scene-1" hidden>
+      <p class="answer-lead">答案整理為 5 組：</p>
+      <ol>
+        <li><b>口罩拉到下巴：</b>準備接管、執行換液相關操作時，應依受訓流程正確配戴口罩，覆蓋口與鼻。</li>
+        <li><b>一邊準備接管一邊碰手機：</b>避免接管準備過程分心及接觸非照護物品。接觸手機等物品後，依受訓流程重新執行手部清潔，再處理用品。不是所有治療階段都不能使用手機。</li>
+        <li><b>工作桌面髒亂，與食物混用：</b>先移除食物、飲料、餅乾屑、潑灑液體及用過的衛生紙，再依透析中心教導清潔換液工作表面。這些歸為同一組問題。</li>
+        <li><b>寵物在操作桌上：</b>換液準備與操作時，讓寵物離開換液空間，避免接近用品與管路。</li>
+        <li><b>電風扇直吹操作區：</b>接管、換液時避免電風扇或其他直接氣流吹向操作桌，依透析中心教導準備環境。</li>
+      </ol>
+      <p class="answer-summary">重點：先整理環境、做好手部清潔並正確戴口罩。疑似污染時，依受訓的緊急處理方式並儘速聯絡透析團隊，不自行擦拭後接回。</p>
+      <small>圖像為虛構錯誤情境，非標準操作示範。正式衛教使用前請由腹膜透析護理師確認。</small>
+    </div></div>
+  </article>
+  <article class="scene-card">
+    <div class="scene-image-wrap"><img src="../assets/images/find-fault/scene-02-hotel.png" alt="一名女性在飯店房間準備腹膜透析換液，桌上有透析液袋與用品，浴室地面有紙箱。" loading="lazy"></div>
+    <div class="scene-body"><span class="scene-number">SCENE 02</span><h3>出差住飯店，換液前準備好了嗎？</h3><p>旅行途中也要留意用品完整性、操作環境與安全準備。</p>
+    <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-scene-2" data-reveal="answer-scene-2">我找好了，看解析 <span>＋</span></button>
+    <div class="scene-answer" id="answer-scene-2" hidden>
+      <ol>
+        <li><b>左下方：透析液袋泡在水盆裡加溫。</b>應依透析中心及產品指示使用合適的加溫方式，避免自行泡水加熱。</li>
+        <li><b>人物手上：在腹膜透析導管附近使用剪刀。</b>容易不慎剪破導管，應避免在導管附近使用尖銳物品。</li>
+        <li><b>桌面右側：透析液袋已破損、漏液。</b>使用前應檢查袋身與管路完整性，破損或漏液的用品不能使用。</li>
+        <li><b>右後方浴室：把耗材放在潮濕的地板上。</b>應存放在乾燥、清潔、避免日照的地方，遠離潮濕及可能受污染的環境。</li>
+      </ol>
+      <p class="answer-summary">外出前可先與透析團隊確認用品準備、運送與保存方式；實際作法依產品說明及透析中心指導。</p>
+    </div></div>
+  </article>
+  <article class="scene-card">
+    <div class="scene-image-wrap"><img src="../assets/images/find-fault/scene-03-family.png" alt="家人協助腹膜透析患者準備換液，照顧者咳嗽且未戴口罩，患者口罩未完整遮住鼻子，桌上有透析液與管路。" loading="lazy"></div>
+    <div class="scene-body"><span class="scene-number">SCENE 03</span><h3>家人來幫忙，哪些細節要留意？</h3><p>家人想幫忙是好意，但協助過程也要留意感染預防。</p>
+    <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-scene-3" data-reveal="answer-scene-3">我找好了，看解析 <span>＋</span></button>
+    <div class="scene-answer" id="answer-scene-3" hidden>
+      <ol>
+        <li><b>右側家人沒戴口罩，靠近用品咳嗽。</b>協助換液時應正確戴口罩，避免對著操作區咳嗽；疑似受污染的用品不能直接繼續使用。</li>
+        <li><b>左側患者的口罩露出鼻子。</b>口罩應完整覆蓋口、鼻。</li>
+        <li><b>桌上的未使用透析液呈混濁狀。</b>使用前應檢查透析液外觀，異常混濁的透析液不能使用，應向透析團隊確認。</li>
+        <li><b>右下方拆封的管路及接頭掉到地上，靠近垃圾桶。</b>已有污染風險，不能撿起來直接接回，也不能自行擦拭後使用；應依透析中心教導的污染處置流程處理並聯絡團隊。</li>
+      </ol>
+    </div></div>
+  </article>
+  <article class="scene-card">
+    <div class="scene-image-wrap"><img src="../assets/images/find-fault/scene-04-after-exchange.png" alt="一名男子查看腹膜透析引流液與紀錄本，桌上有標示抗生素的藥袋。" loading="lazy"></div>
+    <div class="scene-body"><span class="scene-number">SCENE 04</span><h3>換液結束後，你注意到哪些細節？</h3><p>換液完成後，觀察引流液、用藥與紀錄同樣重要。</p>
+    <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-scene-4" data-reveal="answer-scene-4">我找好了，看解析 <span>＋</span></button>
+    <div class="scene-answer" id="answer-scene-4" hidden>
+      <ol>
+        <li><b>左下方引流液看起來混濁。</b>發現混濁應立即聯絡透析團隊，即使沒有腹痛或發燒，也不要等到隔天。</li>
+        <li><b>右側正在拿取舊藥袋裡的抗生素。</b>要確認是否為這次醫師指示使用的藥，不能自行拿以前剩下的抗生素處理異常。</li>
+        <li><b>紀錄本當天的欄位尚未填寫。</b>應依透析中心要求完成紀錄。</li>
+      </ol>
+      <p class="answer-summary">特別提醒：引流液混濁是需要及時聯絡透析團隊的警訊，不要自行使用剩餘藥物處理。</p>
+    </div></div>
+  </article>
+</section>
+<section class="shell knowledge-heading"><div class="section-kicker">KNOWLEDGE CHECK</div><h2>再挑戰幾題透析觀念</h2><p>完成情境觀察後，也可以繼續練習以下選擇題。</p></section>
 <section class="shell quiz-wrap"><div class="quiz-card" id="quizApp"><div class="loading">正在載入題目…</div></div></section>
 <section class="shell feedback-callout"><div><div class="eyebrow">HELP US IMPROVE</div><h2>有題目看不懂，或想提出建議？</h2><p>歡迎透過匿名回饋表單告訴我們。請勿填寫姓名、病歷號或可識別個人的醫療資訊。</p></div><a class="feedback-btn" id="feedbackLink" href="../pages/feedback.html">前往回饋與提問 ↗</a></section>
-</main><footer><div class="shell"><b>透析如虎口｜Always CHECK LOOK CALL</b><p>醫學生開發團隊 × 專業腹膜透析護理師監督</p><small>本測驗僅供衛教學習，不作為診斷或治療依據。</small></div></footer><script src="../assets/js/global-nav.js" defer></script><script src="../assets/js/quiz.js" defer></script></body></html>
+</main><footer><div class="shell"><b>透析如虎口｜Always CHECK LOOK CALL</b><p>醫學生開發團隊 × 專業腹膜透析護理師監督</p><small>本測驗僅供衛教學習，不作為診斷或治療依據。</small></div></footer><script src="../assets/js/quiz.js" defer></script><script src="../assets/js/site-nav.js" defer></script></body></html>

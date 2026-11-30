@@ -1,114 +1,115 @@
 {
   "meta": {
-    "project": "透析如虎口｜Always Check 路口",
+    "project": "透析如虎口｜Always CHECK LOOK CALL",
     "module": "AI 短劇專區",
     "version": "1.0.0",
     "language": "zh-TW",
-    "status": "content_placeholder",
+    "status": "content_ready_video_pending",
     "video_format": "vertical_9_16",
-    "note": "目前為介面與資料結構原型，尚未置入正式影片與劇情。"
+    "note": "五集劇情介紹與衛教文案已整理；影片檔案尚待使用者加入。"
   },
   "intro": {
-    "eyebrow": "STORIES THAT HELP YOU UNDERSTAND",
-    "title": "把難懂的醫療，\n變成看得懂的日常。",
-    "description": "透過生活情境短劇，陪你認識腹膜透析、照護挑戰與治療選擇。看完一集，也許就多一個能和醫療團隊討論的問題。",
-    "disclaimer": "短劇為衛教輔助素材，不取代醫療專業評估、個別化治療建議或透析中心訓練。"
+    "eyebrow": "THE STORY OF ADE · 5 SHORT EPISODES",
+    "title": "《總監不能倒》",
+    "description": "阿德，45 歲，是一位廣告公司總監，總覺得自己不能倒下。直到身體先發出警訊，醫師告訴他腎臟功能已進入 CKD 第 4–5 期，需要開始準備透析。工作、團隊與原本的生活該怎麼安排？這部五集短劇，陪你看見他從低潮、摸索到逐漸適應的過程。",
+    "disclaimer": "劇情為虛構情境，僅供衛教溝通與觀察練習；實際治療、換液操作及異常處置，請依醫療團隊與透析中心的個別指導。",
+    "series_description": "從被偏見困住的低谷，到手忙腳亂的新手期，再到逐漸上手的日常修煉；故事也提醒我們，生活一旦順了，更不能忽略照護細節。看完每一集，歡迎接著玩「大家來找碴」，看看你能不能比阿德更早發現問題。"
   },
   "episodes": [
     {
       "id": "ep01",
       "code": "EPISODE 01",
-      "title": "當透析走進生活",
-      "description": "從得知需要透析開始，認識治療選擇與生活可能的改變。",
+      "title": "跌入谷底",
+      "description": "診間裡，王醫師說出需要準備透析的那一刻，阿德的世界彷彿安靜了。回到辦公室，老闆一句「你確定還行？」又讓他陷入更深的低潮。深夜，他望著窗外，只留下了一句話：「給我三分鐘，我會證明給你看。」",
       "tags": [
-        "治療選擇",
-        "生活適應"
+        "治療衝擊"
       ],
-      "duration": "影片長度待確認",
-      "status": "placeholder",
+      "duration": "約 30 秒",
+      "status": "video_pending",
       "video_type": "vertical",
       "video_url": "",
       "poster_url": "",
-      "learning_takeaway": "先理解自己的疑問，再與醫療團隊討論適合的治療方式。",
+      "learning_takeaway": "面對診斷與治療選擇時，患者的工作、角色與生活擔憂都值得被理解，並與醫療團隊討論。",
       "related_faq_ids": [],
       "related_care_lesson_ids": [],
-      "editor_note": "請由內容組填入核定劇情簡介、影片連結、影片長度及相關 FAQ／照護單元。"
+      "editor_note": "影片待加入；影片檔案放入 assets/videos/，再將 video_url 設為相對路徑，例如 ../assets/videos/ep01.mp4。",
+      "social_caption_hook": "他會怎麼證明？下一集揭曉。"
     },
     {
       "id": "ep02",
       "code": "EPISODE 02",
-      "title": "居家換液，真的安全嗎？",
-      "description": "面對居家換液的污染疑慮，認識訓練、準備與求助的重要性。",
+      "title": "初學乍練",
+      "description": "阿德回到家，帶著護理師教的新知識，也帶著滿腦子的疑問。第一次準備、第一次練習，每個步驟都讓他有些手忙腳亂。新手上路，最重要的不是逞強，而是依照受訓流程一步步熟悉。",
       "tags": [
-        "居家換液",
-        "感染預防"
+        "居家準備"
       ],
-      "duration": "影片長度待確認",
-      "status": "placeholder",
+      "duration": "約 30 秒",
+      "status": "video_pending",
       "video_type": "vertical",
       "video_url": "",
       "poster_url": "",
-      "learning_takeaway": "不要只靠記憶或猜測操作；依照透析中心訓練流程執行。",
+      "learning_takeaway": "居家腹膜透析需要依透析中心安排完成訓練，遇到不確定的步驟就提出來確認。",
       "related_faq_ids": [],
       "related_care_lesson_ids": [],
-      "editor_note": "請由內容組填入核定劇情簡介、影片連結、影片長度及相關 FAQ／照護單元。"
+      "editor_note": "影片待加入；影片檔案放入 assets/videos/，再將 video_url 設為相對路徑，例如 ../assets/videos/ep01.mp4。",
+      "social_caption_hook": "留言猜猜，他接下來會遇到什麼難關？"
     },
     {
       "id": "ep03",
       "code": "EPISODE 03",
-      "title": "身體發出警訊時",
-      "description": "當身體出現異常變化，如何辨識需要聯絡醫療團隊的情況。",
+      "title": "日常修煉",
+      "description": "從第一次到第 N 次，阿德慢慢找到自己的節奏。早上、午後、深夜，換液逐漸融入日常；妻子美玲在一旁看著，也慢慢安心了一些。但當一件事變得熟悉，人是否就容易忽略細節？",
       "tags": [
-        "警訊辨識",
-        "及時求助"
+        "生活適應"
       ],
-      "duration": "影片長度待確認",
-      "status": "placeholder",
+      "duration": "約 30 秒",
+      "status": "video_pending",
       "video_type": "vertical",
       "video_url": "",
       "poster_url": "",
-      "learning_takeaway": "透析液混濁、腹痛或發燒等狀況值得重視，應依透析中心流程聯絡醫療團隊。",
+      "learning_takeaway": "建立規律有助於融入生活，但仍應依訓練流程完成照護與紀錄，不因熟悉而省略重要步驟。",
       "related_faq_ids": [],
       "related_care_lesson_ids": [],
-      "editor_note": "請由內容組填入核定劇情簡介、影片連結、影片長度及相關 FAQ／照護單元。"
+      "editor_note": "影片待加入；影片檔案放入 assets/videos/，再將 video_url 設為相對路徑，例如 ../assets/videos/ep01.mp4。",
+      "social_caption_hook": "他能把這件事變成日常，那……他漏了什麼？"
     },
     {
       "id": "ep04",
       "code": "EPISODE 04",
-      "title": "家人可以怎麼幫忙？",
-      "description": "家屬想參與照護，如何在支持患者與尊重自主之間取得平衡。",
+      "title": "大意失荊州",
+      "description": "生活逐漸上軌道，阿德也開始放鬆警覺。這一集是「大家來找碴」的主場：畫面裡藏著需要留意的細節，你能不能在阿德之前發現？看仔細，答案可能就在眼前。",
       "tags": [
-        "家屬支持",
-        "照護分工"
+        "大家來找碴"
       ],
-      "duration": "影片長度待確認",
-      "status": "placeholder",
+      "duration": "約 30 秒",
+      "status": "video_pending",
       "video_type": "vertical",
       "video_url": "",
       "poster_url": "",
-      "learning_takeaway": "先詢問患者需要什麼協助；需要執行操作時，應接受正式訓練。",
+      "learning_takeaway": "熟悉日常不代表可以忽略環境、用品完整性與感染預防等細節。",
       "related_faq_ids": [],
       "related_care_lesson_ids": [],
-      "editor_note": "請由內容組填入核定劇情簡介、影片連結、影片長度及相關 FAQ／照護單元。"
+      "editor_note": "影片待加入；影片檔案放入 assets/videos/，再將 video_url 設為相對路徑，例如 ../assets/videos/ep01.mp4。",
+      "social_caption_hook": "他漏了一件事。你猜到了嗎？答案在 EP5。"
     },
     {
       "id": "ep05",
       "code": "EPISODE 05",
-      "title": "洗腎後，生活還能繼續嗎？",
-      "description": "面對工作、外出與日常安排的擔憂，討論個別化的生活規劃。",
+      "title": "王者歸來",
+      "description": "找碴解析、最終對決與逆轉對照。阿德能不能兌現當初那句「給我三分鐘」？老闆的反應，成了這一集最精彩的時刻。最後透過 Before／After 對照，看看被偏見困住的自己，如何一步步重新掌握生活。",
       "tags": [
-        "生活安排",
-        "共同決策"
+        "重新掌握生活"
       ],
-      "duration": "影片長度待確認",
-      "status": "placeholder",
+      "duration": "約 30 秒",
+      "status": "video_pending",
       "video_type": "vertical",
       "video_url": "",
       "poster_url": "",
-      "learning_takeaway": "生活安排需要考量個別治療計畫、身體狀況與醫療團隊建議。",
+      "learning_takeaway": "透析治療不代表人生停擺；在醫療團隊支持下，逐步找到符合自身狀況與需求的生活節奏。",
       "related_faq_ids": [],
       "related_care_lesson_ids": [],
-      "editor_note": "請由內容組填入核定劇情簡介、影片連結、影片長度及相關 FAQ／照護單元。"
+      "editor_note": "影片待加入；影片檔案放入 assets/videos/，再將 video_url 設為相對路徑，例如 ../assets/videos/ep01.mp4。",
+      "social_caption_hook": "看完整集，也一起回顧換液前值得留意的兩件小事。"
     }
   ]
 }

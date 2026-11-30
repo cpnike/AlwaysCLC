@@ -76,7 +76,7 @@ function renderQuestions(){
 }
 function setLargeText(on){
   document.documentElement.classList.toggle("large-text",on);
-  const b=$("#largeTextToggle");b.setAttribute("aria-pressed",String(on));b.innerHTML=on?"<span>Aa</span> 關閉大字模式":"<span>Aa</span> 大字模式";
+  const b=$("#largeText");b.setAttribute("aria-pressed",String(on));b.innerHTML=on?"<span>Aa</span> 關閉大字模式":"<span>Aa</span> 大字模式";
   try{localStorage.setItem("alwaysCheckLargeText",on?"on":"off")}catch(e){}
 }
 function update(){
@@ -105,7 +105,7 @@ async function init(){
   });
   $("#resetFilters").addEventListener("click",()=>{query="";$("#searchInput").value="";activeScenario=null;activeCategory="all";currentView="category";$$(".view-btn").forEach(x=>{let on=x.dataset.view==="category";x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on));});update();});
 }
-$("#largeTextToggle").addEventListener("click",()=>setLargeText(!document.documentElement.classList.contains("large-text")));
+$("#largeText").addEventListener("click",()=>setLargeText(!document.documentElement.classList.contains("large-text")));
 try{setLargeText(localStorage.getItem("alwaysCheckLargeText")==="on")}catch(e){setLargeText(false)}
-$("#menuToggle").addEventListener("click",()=>{const nav=$("#mobileNav"),open=nav.classList.toggle("open");$("#menuToggle").setAttribute("aria-expanded",String(open));$("#menuToggle").textContent=open?"×":"☰";});
+// Mobile navigation is handled by site-nav.js.
 init();

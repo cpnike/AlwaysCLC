@@ -1,0 +1,15 @@
+
+.global-header{position:sticky;top:0;z-index:50;background:#f7f4eaf2;backdrop-filter:blur(14px);border-bottom:1px solid rgba(25,43,40,.13)}
+.global-nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.global-brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:900;line-height:1.2;color:#20312e;text-decoration:none}
+.global-logo{width:46px;height:46px;object-fit:contain;border-radius:50%;flex:none}
+.global-brand small{display:block;font-size:9px;letter-spacing:.08em;color:#687873;margin-top:4px}
+.global-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(9px,1.5vw,20px);font-size:.82rem;font-weight:800}
+.global-links a{color:#42544f;text-decoration:none;white-space:nowrap}
+.global-links a:hover,.global-links a:focus{color:#d87525}
+.global-actions{display:flex;align-items:center;gap:8px;flex:none}
+.global-large,.global-menu{border:1px solid #cbd4cc;border-radius:99px;background:#fffefa;color:#164d45;padding:8px 12px;min-height:43px;font-weight:800;white-space:nowrap}
+.global-large[aria-pressed=true]{background:#164d45;color:white}
+.global-menu{display:none;border-radius:12px;font-size:1.15rem}
+@media(max-width:900px){.global-nav{flex-wrap:wrap;padding:9px 0}.global-menu{display:inline-flex;align-items:center;justify-content:center}.global-links{display:none;order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:8px 0 12px;gap:18px}.global-links.open{display:flex}}
+@media(max-width:520px){.global-logo{width:40px;height:40px}.global-brand{font-size:.9rem}.global-brand small{font-size:8px}.global-large{font-size:.78rem;padding:7px 9px;min-height:40px}}
