@@ -1,12 +1,213 @@
-const DATA="../data/drama.json";const $=s=>document.querySelector(s);let db=null,active=0;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderList(){ $("#episodeList").innerHTML=db.episodes.map((e,i)=>`<button class="episode-item ${i===active?"active":""}" data-index="${i}" aria-pressed="${i===active}"><span class="episode-thumb">${String(i+1).padStart(2,"0")}</span><span><b>${esc(e.title)}</b><small>${esc(e.tags.join(" · "))}</small></span><span class="arrow">›</span></button>`).join("");}
-function renderPlayer(){const e=db.episodes[active];$("#viewerCode").textContent=e.code;$("#viewerTitle").textContent=e.title;$("#viewerDescription").textContent=e.description;$("#viewerHook").textContent=e.social_caption_hook||"";$("#viewerTakeaway").textContent=e.learning_takeaway;$("#viewerTags").innerHTML=e.tags.map(t=>`<span>${esc(t)}</span>`).join("");
-const stage=$("#videoStage");
-if(e.video_url){const url=e.video_url.trim();if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){stage.innerHTML=`<video controls playsinline preload="metadata" ${e.poster_url?`poster="${esc(e.poster_url)}"`:""}><source src="${esc(url)}"></video>`;}else{stage.innerHTML=`<iframe src="${esc(url)}" title="${esc(e.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;}}
-else{stage.innerHTML=`<div class="video-placeholder"><div class="play-button">▶</div><b>正式影片即將上架</b><small>影片素材完成後，將於此處播放</small><span class="ratio-label">VERTICAL VIDEO · 9:16</span></div>`;}
-$("#faqLink").href=e.related_faq_ids.length?"../pages/faq.html#"+encodeURIComponent(e.related_faq_ids[0]):"../pages/faq.html";$("#careLink").href=e.related_care_lesson_ids.length?"../pages/care-guide.html#"+encodeURIComponent(e.related_care_lesson_ids[0]):"../pages/care-guide.html";renderList();}
-async function init(){try{const r=await fetch(DATA);if(!r.ok)throw Error();db=await r.json();$("#disclaimerText").textContent=db.intro.disclaimer;renderPlayer();$("#episodeList").addEventListener("click",ev=>{const b=ev.target.closest("[data-index]");if(!b)return;active=Number(b.dataset.index);renderPlayer();if(innerWidth<650)$("#viewer").scrollIntoView({behavior:"smooth",block:"start"});});}catch(e){$("#viewer").innerHTML="<p>短劇資料暫時無法載入，請確認 data/drama.json 路徑，並透過本機伺服器或 GitHub Pages 開啟。</p>";}}
-$("#largeText").addEventListener("click",()=>{const on=!document.documentElement.classList.contains("large-text");document.documentElement.classList.toggle("large-text",on);$("#largeText").setAttribute("aria-pressed",String(on));$("#largeText").textContent=on?"Aa 關閉大字模式":"Aa 大字模式";try{localStorage.setItem("alwaysCheckDramaLarge",on?"on":"off")}catch(e){}});
-try{const on=localStorage.getItem("alwaysCheckDramaLarge")==="on";document.documentElement.classList.toggle("large-text",on);$("#largeText").setAttribute("aria-pressed",String(on));$("#largeText").textContent=on?"Aa 關閉大字模式":"Aa 大字模式";}catch(e){}
+
+const DATA = "../data/drama.json";
+const $ = (selector) => document.querySelector(selector);
+
+let db = null;
+let active = 0;
+
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+
+function renderList() {
+  $("#episodeList").innerHTML = db.episodes.map((episode, index) => `
+    <button
+      class="episode-item ${index === active ? "active" : ""}"
+      data-index="${index}"
+      aria-pressed="${index === active}"
+      type="button"
+    >
+      <span class="episode-thumb">${String(index + 1).padStart(2, "0")}</span>
+      <span>
+        <b>${esc(episode.title)}</b>
+        <small>${esc((episode.tags || []).join(" · "))}</small>
+      </span>
+      <span class="arrow">›</span>
+    </button>
+  `).join("");
+}
+
+function renderNavigation() {
+  const previous = $("#prevEpisode");
+  const next = $("#nextEpisode");
+
+  previous.disabled = active === 0;
+  next.disabled = active === db.episodes.length - 1;
+
+  previous.setAttribute("aria-label", "上一集");
+  next.setAttribute("aria-label", "下一集");
+}
+
+function renderPlayer() {
+  const episode = db.episodes[active];
+
+  $("#viewerCode").textContent = episode.code || "";
+  $("#viewerTitle").textContent = episode.title || "";
+  $("#viewerDescription").textContent = episode.description || "";
+  $("#viewerHook").textContent = episode.social_caption_hook || "";
+  $("#viewerTakeaway").textContent = episode.learning_takeaway || "";
+
+  $("#viewerTags").innerHTML = (episode.tags || [])
+    .map(tag => `<span>${esc(tag)}</span>`)
+    .join("");
+
+  const stage = $("#videoStage");
+
+  // 每次切換集數，先停止並清除上一集影片
+  stage.innerHTML = "";
+
+  if (episode.video_url && episode.video_url.trim()) {
+    const videoURL = new URL(
+      episode.video_url.trim(),
+      document.baseURI
+    ).href;
+
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoURL)) {
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+
+      if (episode.poster_url) {
+        video.poster = new URL(
+          episode.poster_url,
+          document.baseURI
+        ).href;
+      }
+
+      const source = document.createElement("source");
+      source.src = videoURL;
+      source.type = videoURL.toLowerCase().includes(".webm")
+        ? "video/webm"
+        : videoURL.toLowerCase().includes(".ogg")
+          ? "video/ogg"
+          : "video/mp4";
+
+      video.appendChild(source);
+      video.appendChild(
+        document.createTextNode("你的瀏覽器不支援影片播放。")
+      );
+
+      stage.appendChild(video);
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = videoURL;
+      iframe.title = episode.title || "短劇影片";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+
+      stage.appendChild(iframe);
+    }
+  } else {
+    stage.innerHTML = `
+      <div class="video-placeholder">
+        <div class="play-button">▶</div>
+        <b>正式影片即將上架</b>
+        <small>影片素材完成後，將於此處播放</small>
+        <span class="ratio-label">VERTICAL VIDEO · 9:16</span>
+      </div>
+    `;
+  }
+
+  const faqIds = episode.related_faq_ids || [];
+  const careIds = episode.related_care_lesson_ids || [];
+
+  $("#faqLink").href = faqIds.length
+    ? "../pages/faq.html#" + encodeURIComponent(faqIds[0])
+    : "../pages/faq.html";
+
+  $("#careLink").href = careIds.length
+    ? "../pages/care-guide.html#" + encodeURIComponent(careIds[0])
+    : "../pages/care-guide.html";
+
+  renderList();
+  renderNavigation();
+}
+
+function goEpisode(index) {
+  if (!db || index < 0 || index >= db.episodes.length) return;
+
+  active = index;
+  renderPlayer();
+}
+
+async function init() {
+  try {
+    const response = await fetch(DATA);
+
+    if (!response.ok) {
+      throw new Error("無法載入 drama.json");
+    }
+
+    db = await response.json();
+
+    $("#disclaimerText").textContent =
+      db.intro?.disclaimer || "";
+
+    // 左側集數清單
+    $("#episodeList").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-index]");
+      if (!button) return;
+
+      goEpisode(Number(button.dataset.index));
+    });
+
+    // 上一集、下一集按鈕
+    $("#prevEpisode").addEventListener("click", () => {
+      goEpisode(active - 1);
+    });
+
+    $("#nextEpisode").addEventListener("click", () => {
+      goEpisode(active + 1);
+    });
+
+    renderPlayer();
+
+  } catch (error) {
+    console.error("短劇載入錯誤：", error);
+    $("#viewer").innerHTML = `
+      <p>短劇資料暫時無法載入，請確認 data/drama.json 路徑。</p>
+    `;
+  }
+}
+
+// 大字模式
+$("#largeText").addEventListener("click", () => {
+  const enabled =
+    !document.documentElement.classList.contains("large-text");
+
+  document.documentElement.classList.toggle("large-text", enabled);
+
+  $("#largeText").setAttribute("aria-pressed", String(enabled));
+  $("#largeText").textContent = enabled
+    ? "Aa 關閉大字模式"
+    : "Aa 大字模式";
+
+  try {
+    localStorage.setItem(
+      "alwaysCheckDramaLarge",
+      enabled ? "on" : "off"
+    );
+  } catch (error) {}
+});
+
+// 載入已儲存的大字模式
+try {
+  const enabled =
+    localStorage.getItem("alwaysCheckDramaLarge") === "on";
+
+  document.documentElement.classList.toggle("large-text", enabled);
+  $("#largeText").setAttribute("aria-pressed", String(enabled));
+  $("#largeText").textContent = enabled
+    ? "Aa 關閉大字模式"
+    : "Aa 大字模式";
+} catch (error) {}
+
 init();
