@@ -12,14 +12,14 @@
 
 .episode-hook{margin:8px 0 16px;padding:12px 14px;border-left:3px solid var(--orange);background:#fff8ed;border-radius:0 10px 10px 0;color:#52635d;font-weight:700;font-size:.9rem}
 
-/* 簡約式影片集數切換 */
+
+/* Episode navigation buttons */
 .episode-navigation {
   width: min(100%, 390px);
   margin: 14px auto 0;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .episode-nav-btn {
@@ -59,6 +59,5 @@
 
   .episode-nav-btn {
     min-height: 48px;
-    font-size: 0.85rem;
   }
 }
