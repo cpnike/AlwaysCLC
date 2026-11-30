@@ -11,3 +11,54 @@
 .series-subtitle{font-weight:800;color:var(--green);font-size:1.05rem}.series-copy p{margin:0 0 12px}.series-copy .series-invite{font-weight:800;color:var(--green)}
 
 .episode-hook{margin:8px 0 16px;padding:12px 14px;border-left:3px solid var(--orange);background:#fff8ed;border-radius:0 10px 10px 0;color:#52635d;font-weight:700;font-size:.9rem}
+
+/* 簡約式影片集數切換 */
+.episode-navigation {
+  width: min(100%, 390px);
+  margin: 14px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.episode-nav-btn {
+  flex: 1;
+  min-height: 46px;
+  border: 1px solid #cbd4cc;
+  border-radius: 12px;
+  background: #fffefa;
+  color: #164d45;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.episode-nav-btn:hover:not(:disabled) {
+  background: #164d45;
+  color: white;
+  border-color: #164d45;
+  transform: translateY(-2px);
+}
+
+.episode-nav-btn:focus-visible {
+  outline: 3px solid #f28b37;
+  outline-offset: 3px;
+}
+
+.episode-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .episode-navigation {
+    gap: 10px;
+  }
+
+  .episode-nav-btn {
+    min-height: 48px;
+    font-size: 0.85rem;
+  }
+}
