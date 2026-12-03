@@ -35,7 +35,19 @@ html.large-text .mobile a{font-size:.82rem}
 @media(max-width:720px){.accessibility-toggle{font-size:.82rem;padding:8px 11px}.vertical-frame{height:min(420px,115vw)}.wrap{width:calc(100% - 34px)}.section{padding:68px 0}.nav{height:67px}.links{display:none;position:absolute;top:67px;left:0;right:0;background:var(--cream);padding:15px 25px 22px;flex-direction:column;gap:0}.links.open{display:flex}.links a{padding:11px 0}.controls>.btn{display:none}.menu{display:block}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:10px}.hero h1{font-size:clamp(2.6rem,12vw,4rem)}.art{height:320px}.poster{width:230px;height:290px}.orbit{width:300px}.tag.one{left:2%;top:25px}.tag.two{right:0;bottom:20px}.head{display:block}.head .textlink{display:inline-block;margin-top:16px}.pain-grid{grid-template-columns:1fr 1fr;gap:9px}.pain{padding:16px;min-height:190px}.pain:last-child{grid-column:span 2;min-height:150px}.features{gap:9px}.feature{padding:18px;min-height:250px}.panel,.faq-layout,.drama{grid-template-columns:1fr}.panel{gap:22px}.video{min-height:235px}.faq-layout{gap:25px}.help-inner,.foot{flex-direction:column;align-items:flex-start}.mobile{display:flex;position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fffefaf0;backdrop-filter:blur(16px);border-top:1px solid var(--line);justify-content:space-around;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}.mobile a{display:flex;flex-direction:column;align-items:center;font-size:.64rem;font-weight:700;color:#52635d}.mobile span{font-size:19px;line-height:1.4}footer{padding-bottom:100px}}
 @media(max-width:390px){.accessibility-toggle{font-size:.76rem;padding:7px 9px}.features{grid-template-columns:1fr}.feature{min-height:210px}.actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
- .emergency-contact{margin-top:22px;background:#fffefa;border-radius:16px;padding:18px 22px;max-width:560px;color:#20312e}.emergency-contact b{font-size:1.05rem}.emergency-contact p{margin:5px 0;color:#52635d}.emergency-contact a{font-weight:900;text-decoration:underline;color:#164d45}@media(max-width:720px){.emergency-contact{padding:16px}}\n</style></head><body>
+ .emergency-contact{margin-top:22px;background:#fffefa;border-radius:16px;padding:18px 22px;max-width:560px;color:#20312e}.emergency-contact b{font-size:1.05rem}.emergency-contact p{margin:5px 0;color:#52635d}.emergency-contact a{font-weight:900;text-decoration:underline;color:#164d45}@media(max-width:720px){.emergency-contact{padding:16px}}\n
+/* Personal project Easter egg */
+.pd-guardian-spotlight{background:var(--cream);padding:34px 0 42px}
+.pd-guardian-card{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(25,43,40,.13);border-radius:20px;background:rgba(255,254,250,.72);padding:22px 26px;max-width:940px;margin:0 auto}
+.pd-guardian-copy{min-width:0}
+.pd-guardian-kicker{font-size:.68rem;letter-spacing:.13em;font-weight:800;color:#82918a;margin-bottom:5px}
+.pd-guardian-card h3{font:700 1.12rem/1.4 "Noto Serif TC",serif;margin:0 0 5px;color:var(--forest)}
+.pd-guardian-card p{font-size:.84rem;color:var(--muted);margin:0;max-width:650px}
+.pd-guardian-link{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #cbd6ce;border-radius:99px;padding:10px 16px;color:var(--green);font-size:.82rem;font-weight:800;transition:.2s}
+.pd-guardian-link:hover{background:#e8f0e9;transform:translateY(-2px)}
+@media(max-width:720px){.pd-guardian-spotlight{padding:26px 0 32px}.pd-guardian-card{align-items:flex-start;flex-direction:column;gap:14px;padding:19px}.pd-guardian-link{align-self:flex-start}}
+
+</style></head><body>
 <header class="top"><div class="wrap nav">
 <a class="brand" href="#home"><img class="brand-logo" src="assets/images/tiger-logo.png" alt="透析如虎口老虎勾勾 Logo"><span>透析如虎口<small>Always CHECK LOOK CALL</small></span></a>
 <nav class="links" id="links"><a href="#pain">我正在煩惱</a><a href="pages/care-guide.html">居家教學</a><a href="pages/faq.html">常見問題</a><a href="pages/drama.html">情境短劇</a><a href="pages/quiz.html">互動測驗</a><a href="#help">快速求助</a><a href="pages/feedback.html">回饋與提問</a></nav>
@@ -68,6 +80,20 @@ html.large-text .mobile a{font-size:.82rem}
 <div class="disclaimer" id="notice"><div class="wrap"><strong>重要提醒：</strong>本網站為衛教與學習輔助工具，不能取代醫師診斷、醫療建議或透析中心的個別化指導。此首頁內容為網站原型；正式上線前，所有醫療資訊、警訊、處置流程及聯絡資訊均須由合格醫療專業人員審核確認。若有緊急不適，請立即尋求適當醫療協助。</div></div>
 <section class="sr" id="care">居家照護指南內容預留區，待專業審核素材加入。</section><section class="sr" id="quiz">大家來找碴互動測驗內容預留區，待題目素材加入。</section>
 </main>
+
+<section class="pd-guardian-spotlight" aria-label="延伸探索：PD Guardian">
+  <div class="wrap">
+    <div class="pd-guardian-card">
+      <div class="pd-guardian-copy">
+        <div class="pd-guardian-kicker">A LITTLE SOMETHING EXTRA · PERSONAL PROJECT</div>
+        <h3>對腹膜透析的運作也感到好奇嗎？</h3>
+        <p>除了認識居家照護，也可以從智慧監測與透析流程模擬的角度，探索腹膜透析的另一種可能。</p>
+      </div>
+      <a class="pd-guardian-link" href="https://cpnike.github.io/PDGuardian/" target="_blank" rel="noopener noreferrer">探索 PD Guardian <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
 <footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home"><img class="footer-logo" src="assets/images/tiger-logo.png" alt=""><span>透析如虎口<small>Always CHECK LOOK CALL</small></span></a><p>讓腹膜透析衛教看得懂、做得到、出事會處理。<br>以患者生活為中心，陪你理解選擇、做好準備。</p></div><div class="footlinks"><a href="#pain">生活疑問</a><a href="#path">學習資源</a><a href="pages/faq.html">常見問題</a><a href="#help">快速求助</a><a href="pages/feedback.html">回饋與提問</a></div></div><div class="copy">© 2026 透析如虎口｜Always CHECK LOOK CALL · 專案網站</div></div></footer>
 <nav class="mobile" aria-label="手機快速導覽"><a href="#home"><span>⌂</span>首頁</a><a href="pages/care-guide.html"><span>▦</span>教學</a><a href="pages/faq.html"><span>？</span>FAQ</a><a href="pages/drama.html"><span>▶</span>短劇</a><a href="pages/quiz.html"><span>✦</span>測驗</a></nav>
 <script>
